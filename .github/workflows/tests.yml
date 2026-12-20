@@ -10,3 +10,6 @@ jobs:
           python-version: "3.12"
       - run: python3 -m unittest discover -s tests -v
       - run: python3 tools/po_validator.py examples/sample_po.json
+      - run: pip install -e .
+      - run: po-validate examples/sample_po.json
+      - run: printf '%s\n' '{"jsonrpc":"2.0","id":1,"method":"initialize","params":{}}' '{"jsonrpc":"2.0","id":2,"method":"tools/list","params":{}}' | python3 server/po_mcp_server.py
