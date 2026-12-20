@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zapweb-agent-skills-po-validator"
+version = "0.1.0"
+description = "Dependency-free validator for purchase-order JSON produced by the purchase-order-extraction Agent Skill."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.9"
+authors = [{ name = "ZapWeb", email = "cybergada@gmail.com" }]
+keywords = ["purchase-order", "validator", "agent-skills", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+]
+
+[project.scripts]
+po-validate = "po_validator:main"
+
+[project.urls]
+Homepage = "https://github.com/zazakia/zapweb-agent-skills"
+Repository = "https://github.com/zazakia/zapweb-agent-skills"
+
+[tool.setuptools]
+py-modules = ["po_validator"]
+
+[tool.setuptools.package-dir]
+"" = "tools"
